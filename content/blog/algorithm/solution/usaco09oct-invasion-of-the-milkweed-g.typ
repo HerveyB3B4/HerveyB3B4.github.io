@@ -16,7 +16,7 @@ The pasture, as usual, is partitioned into a rectilinear grid of height #mi(`Y`)
 
 Bessie wants to enjoy all the grass she can before the pastures are taken over by milkweed. She wonders how long it can last. If the milkweed is in square #mi(`(M_x,M_y)`) at time zero, at what time does it complete its invasion of the pasture (which, for the given input data, will always happen)?
 
-The pasture is described by a picture with '.'s for grass and '\\\*'s for boulders, like this example with #mi(`X=4`) and #mi(`Y=3`):
+The pasture is described by a picture with '.'s for grass and '\*'s for boulders, like this example with #mi(`X=4`) and #mi(`Y=3`):
 
 ```
 ....
@@ -39,7 +39,7 @@ The milkweed has taken over the entire field after #mi(`4`) weeks.
 
 Line #mi(`1`): Four space-separated integers: #mi(`X`), #mi(`Y`), #mi(`M_x`), and #mi(`M_y`)
 
-Lines #mi(`2 \dots Y+1`): Line #mi(`y+1`) describes row (#mi(`Y+2-y`)) of the field with #mi(`X`) characters ('.' for grass and '\\\*' for a boulder)
+Lines #mi(`2 \dots Y+1`): Line #mi(`y+1`) describes row (#mi(`Y+2-y`)) of the field with #mi(`X`) characters ('.' for grass and '\*' for a boulder)
 
 == OUTPUT FORMAT
 

@@ -39,56 +39,48 @@
   4.1、尽管编译器的错误提示不够友好，但仍然是学习过程中一个很有用的工具。你可以像上面那样，从一个正确的程序开始每次改动一小点，然后编译看是什么结果，如果出错了，就尽量记住编译器给出的错误提示并把改动还原。因为错误是你改出来的，你已经知道错误原因是什么了，所以能很容易地把错误原因和错误提示信息对应起来记住，这样下次你在毫无防备的情况下撞到这个错误提示时就会很容易想到错误原因是什么了。这样反复练习，有了一定的经验积累之后面对编译器的错误提示就会从容得多了。
 ]
 
-#table(
-  columns: (auto, 1fr),
-  align: horizon,
-  table.header([改动], [编译器提示]),
-  [`stdio.h` -> `stdoi.h`],
-  [
-    ```plain
-    main.c:1:10: fatal error: stdoi.h: No such file or directory
-    1 | #include <stdoi.h>
-      |          ^~~~~~~~~
-    compilation terminated.
-    ```
-  ],
++ 改动：`stdio.h` -> `stdoi.h`
 
-  [`printf("Hello, world.\n");` -> `printf(1);`],
-  [
-    ```plain
-    main.c: In function ‘main’:
-    main.c:7:12: error: passing argument 1 of ‘printf’ makes pointer from integer without a cast [-Wint-conversion]
-        7 |     printf(1);
-          |            ^
-          |            |
-          |            int
-    In file included from main.c:1:
-    /usr/include/stdio.h:370:43: note: expected ‘const char * restrict’ but argument is of type ‘int’
-      370 | extern int printf (const char *__restrict __format, ...);
-          |                    ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
-    main.c:7:5: warning: format not a string literal and no format arguments [-Wformat-security]
-        7 |     printf(1);
-          |     ^~~~~~
-    ```
-  ],
+  ```plain
+  main.c:1:10: fatal error: stdoi.h: No such file or directory
+  1 | #include <stdoi.h>
+    |          ^~~~~~~~~
+  compilation terminated.
+  ```
 
-  [`printf("Hello, world.\n");` -> `printf(0);`],
-  [
-    ```plain
-    main.c: In function ‘main’:
-    main.c:7:5: warning: argument 1 null where non-null expected [-Wnonnull]
-        7 |     printf(0);
-          |     ^~~~~~
-    In file included from main.c:1:
-    /usr/include/stdio.h:370:12: note: in a call to function ‘printf’ declared ‘nonnull’
-      370 | extern int printf (const char *__restrict __format, ...);
-          |            ^~~~~~
-    main.c:7:5: warning: null format string [-Wformat-overflow=]
-        7 |     printf(0);
-          |     ^~~~~~~~~
-    ```
-  ],
-)
++ 改动：`printf("Hello, world.\n");` -> `printf(1);`
+
+  ```plain
+  main.c: In function ‘main’:
+  main.c:7:12: error: passing argument 1 of ‘printf’ makes pointer from integer without a cast [-Wint-conversion]
+      7 |     printf(1);
+        |            ^
+        |            |
+        |            int
+  In file included from main.c:1:
+  /usr/include/stdio.h:370:43: note: expected ‘const char * restrict’ but argument is of type ‘int’
+    370 | extern int printf (const char *__restrict __format, ...);
+        |                    ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~
+  main.c:7:5: warning: format not a string literal and no format arguments [-Wformat-security]
+      7 |     printf(1);
+      |     ^~~~~~
+  ```
+
++ 改动：`printf("Hello, world.\n");` -> `printf(0);`
+
+  ```plain
+  main.c: In function ‘main’:
+  main.c:7:5: warning: argument 1 null where non-null expected [-Wnonnull]
+      7 |     printf(0);
+        |     ^~~~~~
+  In file included from main.c:1:
+  /usr/include/stdio.h:370:12: note: in a call to function ‘printf’ declared ‘nonnull’
+    370 | extern int printf (const char *__restrict __format, ...);
+        |            ^~~~~~
+  main.c:7:5: warning: null format string [-Wformat-overflow=]
+      7 |     printf(0);
+      |     ^~~~~~~~~
+  ```
 
 == 第 2 章 常量、变量和表达式
 
@@ -1042,23 +1034,23 @@ Continuing.
   4.1、快速排序是另外一种采用分而治之策略的排序算法，在平均情况下的时间复杂度也是Θ(nlgn)，但比归并排序有更小的时间常数。它的基本思想是这样的：
 
   ```c
-    int partition(int start, int end)
-    {
-      从a[start..end]中选取一个pivot元素（比如选a[start]为pivot）;
-      在一个循环中移动a[start..end]的数据，将a[start..end]分成两半，
-      使a[start..mid-1]比pivot元素小，a[mid+1..end]比pivot元素大，而a[mid]就是pivot元素;
-      return mid;
-    }
+  int partition(int start, int end)
+  {
+    从a[start..end]中选取一个pivot元素（比如选a[start]为pivot）;
+    在一个循环中移动a[start..end]的数据，将a[start..end]分成两半，
+    使a[start..mid-1]比pivot元素小，a[mid+1..end]比pivot元素大，而a[mid]就是pivot元素;
+    return mid;
+  }
 
-    void quicksort(int start, int end)
-    {
-      int mid;
-      if (end > start) {
-        mid = partition(start, end);
-        quicksort(start, mid-1);
-        quicksort(mid+1, end);
-      }
+  void quicksort(int start, int end)
+  {
+    int mid;
+    if (end > start) {
+      mid = partition(start, end);
+      quicksort(start, mid-1);
+      quicksort(mid+1, end);
     }
+  }
   ```
   请补完partition函数，这个函数有多种写法，请选择时间常数尽可能小的实现方法。想想快速排序在最好和最坏情况下的时间复杂度是多少？快速排序在平均情况下的时间复杂度分析起来比较复杂，有兴趣的读者可以参考[算法导论]。
 ]

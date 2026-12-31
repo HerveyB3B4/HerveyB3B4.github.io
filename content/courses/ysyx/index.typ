@@ -7,6 +7,8 @@
   summary: "从晶体管搭出第一颗门电路，到实现 miniRV 处理器与完成 Verilog/C 预学习。",
 )
 
+#set text(lang: "zh")
+
 这里汇总了「一生一芯（OneStudentOneChip）」预学习阶段的完整 Typst 笔记，按 *F 阶段（数字逻辑与处理器）* 与 *E 阶段（Verilog 与 C 语言）* 两个目录组织。
 
 所有笔记保留原始的题目、逻辑推导、Logisim 电路图、RISC-V 指令编码表、HDLBits 状态转移图及 `src/` 参考源码，并通过 `@local/ysyx:0.1.0` 适配网页端原生 MathML/SVG 渲染与按需 PDF 下载。

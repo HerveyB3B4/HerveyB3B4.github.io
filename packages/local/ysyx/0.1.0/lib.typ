@@ -57,6 +57,7 @@
 /// Common document setup for migrated YSYX notes.
 /// Unwraps HTML-ignored #align(...) outside SVG frames while preserving PDF & SVG alignment.
 #let ysyx-setup(body) = {
+  set text(lang: "zh")
   show align: it => context {
     if target() == "html" and not in-frame.get() {
       it.body
@@ -65,7 +66,7 @@
     }
   }
   context if target() == "paged" {
-    set text(lang: "zh", font: ("Noto Serif SC", "Noto Serif CJK SC", "SimSun", "Microsoft YaHei"))
+    set text(font: ("Noto Serif SC", "Noto Serif CJK SC", "SimSun", "Microsoft YaHei"))
     show raw: set text(
       size: 8.5pt,
       font: ("Maple Mono NF CN", "Consolas", "Noto Sans SC", "Microsoft YaHei"),

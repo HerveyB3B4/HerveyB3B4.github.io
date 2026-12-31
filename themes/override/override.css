@@ -8,3 +8,9 @@ html[data-theme="dark"] .tl-prose .tl-callout img {
   border-radius: 5px;
   border: 1px solid var(--color-rule);
 }
+
+/* Prevent table headers and first-column labels from crushing vertically in wide comparison tables. */
+.tl-prose table th,
+.tl-prose table td:first-child {
+  white-space: nowrap;
+}

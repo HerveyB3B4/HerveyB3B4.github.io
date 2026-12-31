@@ -121,10 +121,12 @@ name = "qianmo"                # "qianmo"（默认浅墨） | "cactus"
 prose_font = "sans"            # "sans" | "serif" | "mono"
 
 [theme.fonts]
-# LXGW WenKai Screen（正文/界面）+ Maple Mono NF CN（代码/元信息），均为 SIL OFL-1.1 开源字体
+# LXGW WenKai Screen（正文/界面）+ Maple Mono（代码/元信息），均为 SIL OFL-1.1 开源字体
+mono = '"Maple Mono NF CN", "Maple Mono", "JetBrains Mono", "Sarasa Term SC Nerd", ui-monospace, monospace'
 webfont_css = [
     "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css",
-    "https://fontsapi.zeoseven.com/442/main/result.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5/400.css",
+    "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5/700.css",
 ]
 
 # ==============================================================================

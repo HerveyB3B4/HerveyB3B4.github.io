@@ -9,6 +9,7 @@
 - #link("http://blog.zerohzzzz.cn")[ZeroHzzzz]
 - #link("http://salt114514.github.io")[Sodium-salt]
 - #link("https://www.chengzhir.top")[橙汁]
+- #link("https://codecyrus.com/")[CodeCyrus]
 
 = 前辈们
 

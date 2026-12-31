@@ -86,7 +86,7 @@ Problem credits: Brian Dean
 
 我们将序列#mi(`a_n`)进行离散化，可以得到答案是 #mi(`max_{i=1}^{n}\{\sum_{j=1}^{i}[a_j>i]\}`) ，但是这样的时间复杂度是 #mi(`O(n^2)`) 并不能通过此题，考虑使用树状数组优化查询第二维，可将时间复杂度降为 #mi(`O(nlogn)`) .
 
-#quote[
+#quote(block: true)[
   注意: 原本有序的序列也会进行一次循环，答案为 #mi(`1`) .
 ]
 

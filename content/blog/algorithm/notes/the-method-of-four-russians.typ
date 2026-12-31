@@ -5,6 +5,8 @@
   tags: ("RMQ", "笛卡尔树", "The Method of Four Russians"),
 )
 
+#set text(lang: "zh")
+
 = 0 前言
 
 说实话这东西看了一天也没有看懂，只能先贴模板了，以后再来填坑. #strike[咕咕咕警告]
@@ -13,7 +15,7 @@
 
 #figure(image("assets/four-russians.png", width: 100%), caption: [四毛子算法])
 
-#quote[
+#quote(block: true)[
   以上内容引用自 CSP-S 2021 第一轮 的最后一题.
 ]
 

@@ -132,7 +132,7 @@ $
 #figure(
   table(
     columns: (1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr, 1fr),
-    align: (center, center, center, center, center, center, center),
+    align: center,
     table.header([A], [B], [P1], [N1], [P2], [N2], [P3], [N3], [Y]),
     [0], [0], [导通], [截止], [截止], [截止], [截止], [导通], [0],
     [0], [1], [导通], [截止], [截止], [截止], [导通], [截止], [1],
@@ -993,8 +993,10 @@ $
   table(
     columns: (1fr, 1fr, 1fr),
     align: center,
-    table.header(table.cell(colspan: 2)[输入], [输出]),
-    table.header([`NS`], [`NR`], [`Q`]),
+    table.header(
+      table.cell(colspan: 2)[输入], [输出],
+      [`NS`], [`NR`], [`Q`],
+    ),
     [0], [0], [禁止],
     [0], [1], [1],
     [1], [0], [0],
@@ -1029,8 +1031,10 @@ $
   table(
     columns: (1fr, 1fr, 1fr),
     align: center,
-    table.header(table.cell(colspan: 2)[输入], [输出]),
-    table.header([`D`], [`WE`], [`Q`]),
+    table.header(
+      table.cell(colspan: 2)[输入], [输出],
+      [`D`], [`WE`], [`Q`],
+    ),
     [0], [0], [保持],
     [0], [1], [0],
     [1], [0], [保持],
