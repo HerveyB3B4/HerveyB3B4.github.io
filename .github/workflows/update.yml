@@ -1,0 +1,39 @@
+name: Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Upgrade cianel package lock or sync template skeleton"
+        required: true
+        default: "engine"
+        type: choice
+        options:
+          - engine
+          - template
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ github.event.inputs.mode == 'engine' }}
+        uses: astral-sh/setup-uv@v7
+      - if: ${{ github.event.inputs.mode == 'engine' }}
+        run: uv lock --upgrade-package cianel
+      - if: ${{ github.event.inputs.mode == 'engine' }}
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: upgrade cianel engine"
+          title: "chore: upgrade cianel engine"
+          body: "Automated dependency upgrade for cianel (zero conflict with content/)."
+          branch: chore/upgrade-cianel
+      - if: ${{ github.event.inputs.mode == 'template' }}
+        uses: AndreasAugustin/actions-template-sync@v2
+        with:
+          source_repo_path: zhw31/cianel-template
+          upstream_branch: main
+          pr_labels: template_update

@@ -1,0 +1,3 @@
+title = "主题与插件生态"
+order = 2
+description = "对称布局、主题定制、Typst 包兼容、8 钩子插件与 CLI 排错。"

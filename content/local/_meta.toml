@@ -1,0 +1,3 @@
+title = "Local Vault"
+description = "Local-only notes visible in cianel dev / build --local and excluded from production builds."
+publish = false

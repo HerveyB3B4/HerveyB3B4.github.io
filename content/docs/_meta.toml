@@ -1,0 +1,4 @@
+title = "Documentation"
+description = "Complete guide to writing, configuring, theming, and extending Cianel."
+order = 1
+tree_root = true

@@ -1,0 +1,155 @@
+# All-in-one configuration for Cianel (https://github.com/zhw31/cianel).
+# Defaults live in Cianel's config.py; override only what your site customizes.
+
+# -- 1. Site Identity ----------------------------------------------------------
+[site]
+title = "Cianel"
+author = "Cianel"
+description = "Official bilingual documentation & starter template for Cianel — a fast, extensible Typst 0.15+ static site engine."
+url = "auto"                   # CNAME -> GitHub Actions GITHUB_REPOSITORY -> fallback
+lang = "en"
+# base_path = ""               # Subpath prefix (e.g. "/notes"); forced "" in `cianel dev`
+# favicon = ""                 # Override adaptive SVG /assets/favicon.svg
+# logo = ""                    # Custom avatar/logo path or URL (empty = 3D SVG emblem)
+# handle = ""                  # Optional user ID pill beside site title (e.g. "@zhw31")
+
+# -- 2. Homepage Profile & Navigation ------------------------------------------
+[profile]
+headline = "Cianel · 浅墨"
+bio = "Official bilingual documentation and starter template for Cianel — a fast, plugin-extensible static site engine powered by Typst 0.15+ and Python (uv). / Cianel（浅墨）官方中英文文档与开箱即用模板仓库，基于原生 Typst 0.15+ 与轻量 Python 微内核。"
+
+[[profile.links]]
+label = "English Docs"
+icon = "cv"
+href = "/docs/"
+
+[[profile.links]]
+label = "中文文档"
+icon = "cv"
+href = "/zh/"
+
+[[profile.links]]
+label = "Slides"
+icon = "scholar"
+href = "/docs/slides/deck-demo/"
+
+[[profile.links]]
+label = "GitHub"
+icon = "github"
+href = "https://github.com/zhw31/cianel"
+
+[[profile.links]]
+label = "RSS"
+icon = "rss"
+href = "/rss.xml"
+
+[[profile.projects]]
+name = "Docs (EN)"
+href = "/docs/"
+desc = "Quick start, Typst authoring, configuration, theming, plugins, CLI & live demos."
+
+[[profile.projects]]
+name = "中文文档"
+href = "/zh/"
+desc = "从快速建站、Typst 写作与边注、全量配置、主题布局、插件与包生态到 CLI 排错的完整手册。"
+
+[[profile.projects]]
+name = "Slides"
+href = "/docs/slides/deck-demo/"
+desc = "Pure-web SVG slide viewer with left-rail outline, keyboard shortcuts & Touying HTML support."
+
+[[profile.projects]]
+name = "Cianel"
+href = "https://github.com/zhw31/cianel"
+desc = "Core Python micro-kernel, bundled @cianel/* packages, and built-in qianmo & cactus themes."
+
+[home]
+recent_heading = "Documentation Chapters · 文档章节"
+projects_heading = "Start Here · 快速入口"
+
+[[nav]]
+label = "Home"
+href = "/"
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "中文文档"
+href = "/zh/"
+
+[[nav]]
+label = "Archive"
+href = "/archive/"
+
+[[nav]]
+label = "Tags"
+href = "/tags/"
+
+[[nav]]
+label = "About"
+href = "/about/"
+
+# -- 3. License Notice ---------------------------------------------------------
+[license]
+name = "MIT"
+url = "https://opensource.org/licenses/MIT"
+author = "Cianel"
+notice = "Documentation & template skeleton released under {license}."
+
+# -- 4. Theme, Fonts & Inline Overrides ----------------------------------------
+[theme]
+name = "qianmo"                # Built-in: "qianmo" (default) | "cactus"
+# color_mode = "auto"          # "auto" | "light" | "dark"
+# prose_font = "sans"          # "sans" | "serif" | "mono" (config-only, no switcher)
+# margin_notes = true          # Tufted right-margin footnotes & captions on wide screens
+
+[theme.fonts]
+# Load LXGW WenKai Screen (prose/UI) and Maple Mono NF CN (code/meta), both SIL OFL-1.1.
+webfont_css = [
+    "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css",
+    "https://fontsapi.zeoseven.com/442/main/result.css",
+]
+# Optional stacks: ui, prose, mono, sans, serif, math
+
+# Optional inline palette & geometry overrides (takes effect without CSS edits):
+# [theme.colors.light]  # bg, text, muted, link, accent, accent_2, quote
+# [theme.colors.dark]   # bg, text, muted, link, accent, accent_2, quote
+# [theme.layout]        # stage_width, rail_width, rail_gap, prose_line_height
+
+# -- 5. Typst CLI & Optional Extensions ----------------------------------------
+[typst]
+use_system_fonts = true        # Needed for CJK labels in inline #compat-frame SVGs & PDFs
+
+# Optional Touying HTML (uncomment all three and run `uv run cianel sync-packages`):
+# [[typst.local_packages]]
+# namespace = "local"
+# name = "touying"
+# version = "0.8.1"
+# git = "https://github.com/touying-typ/touying"
+# ref = "feat/html-export"
+#
+# [[typst.local_packages]]
+# namespace = "local"
+# name = "touying-html"
+# version = "0.1.0"
+# git = "https://github.com/touying-typ/touying-html"
+# ref = "main"
+#
+# [[typst.local_packages]]
+# namespace = "local"
+# name = "zoetrope"
+# version = "0.1.0"
+# git = "https://github.com/zral0kh/zoetrope"
+# ref = "main"
+
+# Optional Giscus comments (feeds, search, docs, slides, tags & backlinks are on by default):
+# [plugins.comments]
+# enabled = true
+# repo = ""
+# repo_id = ""
+# category = ""
+# category_id = ""
+# mapping = "pathname"
+# theme = "preferred_color_scheme"

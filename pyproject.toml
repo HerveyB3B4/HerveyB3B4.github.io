@@ -1,0 +1,20 @@
+[project]
+name = "cianel-site"
+version = "0.1.0"
+description = "Official bilingual documentation site and starter template powered by Cianel and Typst 0.15."
+requires-python = ">=3.11"
+dependencies = [
+    "cianel",
+]
+
+[tool.uv]
+package = false
+
+# The lockfile pins a commit from main. For a published release, pick one:
+# Option 1 (PyPI): after publishing `cianel` to PyPI, remove this `[tool.uv.sources]`
+#   block and pin `cianel>=0.1.0` in `[project].dependencies`.
+# Option 2 (Git tag): replace the line below with
+#   cianel = { git = "https://github.com/zhw31/cianel.git", tag = "v0.1.0" }
+#   and run `uv lock`.
+[tool.uv.sources]
+cianel = { git = "https://github.com/zhw31/cianel.git", branch = "main" }

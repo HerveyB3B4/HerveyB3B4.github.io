@@ -1,0 +1,11 @@
+_site/
+_pdf/
+.cianel-cache/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+AGENTS.md
+RELEASING.md
+# content/local/  # Uncomment to keep local-only Typst notes out of a public Git repo

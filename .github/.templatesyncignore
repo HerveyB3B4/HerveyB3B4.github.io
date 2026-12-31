@@ -1,0 +1,8 @@
+content/**
+site.toml
+pyproject.toml
+uv.lock
+packages/**
+plugins/**
+themes/override/**
+.cianelignore
