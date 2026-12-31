@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install CJK fonts for SVG diagram frames
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - uses: typst-community/setup-typst@v4
         with:
           typst-version: "0.15.1"
@@ -30,8 +32,6 @@ jobs:
             cianel-${{ runner.os }}-${{ hashFiles('uv.lock', 'site.toml') }}-
             cianel-${{ runner.os }}-
       - run: uv sync --frozen
-      - name: Install CJK fonts for SVG slides and diagrams
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - run: uv run cianel sync-packages
       - run: uv run cianel build --profile
       - uses: actions/configure-pages@v5

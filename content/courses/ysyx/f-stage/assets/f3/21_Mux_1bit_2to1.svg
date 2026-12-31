@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" height="182" version="1.1" viewBox="0 0 405 182" width="405">
+   <path d="M228,115 H258 V95 H300" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M228,35 H258 V55 H300" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M48,165 H108 V55 H128" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M348,75 H368" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M158,55 H178" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M108,135 H178" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M48,15 H178" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M48,95 H178" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <circle cx="108" cy="135" fill="#000000" r="5" stroke="none" stroke-width="3"/>
+   <path d="M148,55 L129,48 V62 L148,55" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="153" cy="55" fill="none" r="4.5" stroke="#000000" stroke-width="2"/>
+   <circle cx="158" cy="55" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="128" cy="55" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="18" x="30" y="157"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="32" y="172">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="15" y="173">S</text>
+   <circle cx="48" cy="165" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="379" cy="76" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="372" y="82">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="390" y="83">Y</text>
+   <circle cx="368" cy="75" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <path d="M348,75 Q328,50 298,50 Q311,75 298,100 Q328,100 348,75 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="18" x="30" y="7"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="32" y="22">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="5" y="23">D0</text>
+   <circle cx="48" cy="15" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="18" x="30" y="87"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="32" y="102">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="5" y="103">D1</text>
+   <circle cx="48" cy="95" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <path d="M203,60 A25,25 90 0,0 203,10" fill="none" stroke="#000000" stroke-width="2"/>
+   <path d="M203,10 H179 V60 H203" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <path d="M203,140 A25,25 90 0,0 203,90" fill="none" stroke="#000000" stroke-width="2"/>
+   <path d="M203,90 H179 V140 H203" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+</svg>

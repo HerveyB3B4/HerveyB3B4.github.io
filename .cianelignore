@@ -1,4 +1,1 @@
-# 选择性编译/发布排除规则（语法类似 .gitignore）
-# _wip/
-# **/private/
-# *.scratch.typ
+**/assets/**

@@ -1,42 +1,43 @@
-# All-in-one configuration for Cianel (https://github.com/zhw31/cianel).
-# Defaults live in Cianel's config.py; override only what your site customizes.
+# HerveyB3B4.github.io 站点配置
 
-# -- 1. Site Identity ----------------------------------------------------------
+# ==============================================================================
+# 1. 站点身份
+# ==============================================================================
 [site]
-title = "Cianel"
-author = "Cianel"
-description = "Official bilingual documentation & starter template for Cianel — a fast, extensible Typst 0.15+ static site engine."
-url = "auto"                   # CNAME -> GitHub Actions GITHUB_REPOSITORY -> fallback
-lang = "en"
-# base_path = ""               # Subpath prefix (e.g. "/notes"); forced "" in `cianel dev`
-# favicon = ""                 # Override adaptive SVG /assets/favicon.svg
-# logo = ""                    # Custom avatar/logo path or URL (empty = 3D SVG emblem)
-# handle = ""                  # Optional user ID pill beside site title (e.g. "@zhw31")
+title = "Hervey's Blog"
+author = "Hervey"
+description = "Record My Coding Journey. 算法笔记、题解、CTF WriteUp 与一生一芯学习记录。"
+url = "https://herveyb3b4.github.io"
+lang = "zh-CN"
+# logo = ""                    # 可选自定义头像/Logo 路径或 URL
+# handle = "@HerveyB3B4"       # 可选用户 ID 徽标，显示在站点标题旁
 
-# -- 2. Homepage Profile & Navigation ------------------------------------------
+# ==============================================================================
+# 2. 首页简介与快捷入口
+# ==============================================================================
 [profile]
-headline = "Cianel · 浅墨"
-bio = "Official bilingual documentation and starter template for Cianel — a fast, plugin-extensible static site engine powered by Typst 0.15+ and Python (uv). / Cianel（浅墨）官方中英文文档与开箱即用模板仓库，基于原生 Typst 0.15+ 与轻量 Python 微内核。"
+headline = "Hervey's Blog"
+bio = "Think twice, Code once. 软件工程专业本科在读，前 OIer/ACMer、CTFer，记录算法笔记、USACO 题解、CTF WriteUp 与一生一芯（YSYX）课程笔记。"
 
 [[profile.links]]
-label = "English Docs"
-icon = "cv"
-href = "/docs/"
-
-[[profile.links]]
-label = "中文文档"
-icon = "cv"
-href = "/zh/"
-
-[[profile.links]]
-label = "Slides"
+label = "一生一芯"
 icon = "scholar"
-href = "/docs/slides/deck-demo/"
+href = "/courses/ysyx/"
+
+[[profile.links]]
+label = "博客"
+icon = "cv"
+href = "/blog/"
+
+[[profile.links]]
+label = "友链"
+icon = "link"
+href = "/links/"
 
 [[profile.links]]
 label = "GitHub"
 icon = "github"
-href = "https://github.com/zhw31/cianel"
+href = "https://github.com/HerveyB3B4"
 
 [[profile.links]]
 label = "RSS"
@@ -44,112 +45,106 @@ icon = "rss"
 href = "/rss.xml"
 
 [[profile.projects]]
-name = "Docs (EN)"
-href = "/docs/"
-desc = "Quick start, Typst authoring, configuration, theming, plugins, CLI & live demos."
+name = "一生一芯 (YSYX)"
+href = "/courses/ysyx/"
+desc = "从晶体管门电路、sCPU、miniRV 处理器到 Verilog 与 C 语言的系统课程笔记。"
 
 [[profile.projects]]
-name = "中文文档"
-href = "/zh/"
-desc = "从快速建站、Typst 写作与边注、全量配置、主题布局、插件与包生态到 CLI 排错的完整手册。"
+name = "算法笔记"
+href = "/blog/algorithm/notes/"
+desc = "图论、最短路、连通性、树上问题、四毛子算法与逆序对等专题整理。"
 
 [[profile.projects]]
-name = "Slides"
-href = "/docs/slides/deck-demo/"
-desc = "Pure-web SVG slide viewer with left-rail outline, keyboard shortcuts & Touying HTML support."
+name = "USACO 题解"
+href = "/blog/algorithm/solution/"
+desc = "CDQ 分治、差分贪心、Trie、BFS 与树状数组等题解记录。"
 
 [[profile.projects]]
-name = "Cianel"
-href = "https://github.com/zhw31/cianel"
-desc = "Core Python micro-kernel, bundled @cianel/* packages, and built-in qianmo & cactus themes."
+name = "CTF WriteUp"
+href = "/blog/cybersecurity/"
+desc = "CTF 比赛与课程测试 WriteUp 记录。"
 
 [home]
-recent_heading = "Documentation Chapters · 文档章节"
-projects_heading = "Start Here · 快速入口"
+recent_limit = 12
+top_tags_limit = 14
+recent_heading = "最近更新"
+projects_heading = "专题目录"
 
+[footer]
+show_powered_by = false
+
+# ==============================================================================
+# 3. 顶部导航（页脚默认镜像）
+# ==============================================================================
 [[nav]]
-label = "Home"
+label = "首页"
 href = "/"
 
 [[nav]]
-label = "Docs"
-href = "/docs/"
+label = "一生一芯"
+href = "/courses/ysyx/"
 
 [[nav]]
-label = "中文文档"
-href = "/zh/"
+label = "博客"
+href = "/blog/"
 
 [[nav]]
-label = "Archive"
+label = "归档"
 href = "/archive/"
 
 [[nav]]
-label = "Tags"
+label = "标签"
 href = "/tags/"
 
 [[nav]]
-label = "About"
+label = "友链"
+href = "/links/"
+
+[[nav]]
+label = "关于"
 href = "/about/"
 
-# -- 3. License Notice ---------------------------------------------------------
+# ==============================================================================
+# 4. 内容版权协议
+# ==============================================================================
 [license]
-name = "MIT"
-url = "https://opensource.org/licenses/MIT"
-author = "Cianel"
-notice = "Documentation & template skeleton released under {license}."
+name = "CC BY-NC-SA 4.0"
+url = "https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans"
+author = "Hervey"
+notice = "除另有声明外，本站原创内容采用 {license} 协议共享。"
 
-# -- 4. Theme, Fonts & Inline Overrides ----------------------------------------
+# ==============================================================================
+# 5. 主题与字体（字体仅在此配置，无页面内手动切换）
+# ==============================================================================
 [theme]
-name = "qianmo"                # Built-in: "qianmo" (default) | "cactus"
-# color_mode = "auto"          # "auto" | "light" | "dark"
-# prose_font = "sans"          # "sans" | "serif" | "mono" (config-only, no switcher)
-# margin_notes = true          # Tufted right-margin footnotes & captions on wide screens
+name = "qianmo"                # "qianmo"（默认浅墨） | "cactus"
+prose_font = "sans"            # "sans" | "serif" | "mono"
 
 [theme.fonts]
-# Load LXGW WenKai Screen (prose/UI) and Maple Mono NF CN (code/meta), both SIL OFL-1.1.
+# LXGW WenKai Screen（正文/界面）+ Maple Mono NF CN（代码/元信息），均为 SIL OFL-1.1 开源字体
 webfont_css = [
     "https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css",
     "https://fontsapi.zeoseven.com/442/main/result.css",
 ]
-# Optional stacks: ui, prose, mono, sans, serif, math
 
-# Optional inline palette & geometry overrides (takes effect without CSS edits):
-# [theme.colors.light]  # bg, text, muted, link, accent, accent_2, quote
-# [theme.colors.dark]   # bg, text, muted, link, accent, accent_2, quote
-# [theme.layout]        # stage_width, rail_width, rail_gap, prose_line_height
-
-# -- 5. Typst CLI & Optional Extensions ----------------------------------------
+# ==============================================================================
+# 6. Typst 编译（开启系统字体以渲染 SVG 电路/状态机中的中文标签）
+# ==============================================================================
 [typst]
-use_system_fonts = true        # Needed for CJK labels in inline #compat-frame SVGs & PDFs
+use_system_fonts = true
 
-# Optional Touying HTML (uncomment all three and run `uv run cianel sync-packages`):
-# [[typst.local_packages]]
-# namespace = "local"
-# name = "touying"
-# version = "0.8.1"
-# git = "https://github.com/touying-typ/touying"
-# ref = "feat/html-export"
+# ==============================================================================
+# 7. 可选：本地文档库 / 按需 PDF / 评论
+# ==============================================================================
+# [build]
+# pdf = false
 #
-# [[typst.local_packages]]
-# namespace = "local"
-# name = "touying-html"
-# version = "0.1.0"
-# git = "https://github.com/touying-typ/touying-html"
-# ref = "main"
+# [publish]
+# local_only = ["_wip/**", "**/local/**", "**/private/**"]
 #
-# [[typst.local_packages]]
-# namespace = "local"
-# name = "zoetrope"
-# version = "0.1.0"
-# git = "https://github.com/zral0kh/zoetrope"
-# ref = "main"
-
-# Optional Giscus comments (feeds, search, docs, slides, tags & backlinks are on by default):
 # [plugins.comments]
 # enabled = true
-# repo = ""
+# repo = "<owner>/<repo>"
 # repo_id = ""
-# category = ""
+# category = "Announcements"
 # category_id = ""
-# mapping = "pathname"
-# theme = "preferred_color_scheme"

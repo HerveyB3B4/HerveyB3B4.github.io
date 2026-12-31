@@ -1,0 +1,3 @@
+title = "F 阶段 · 数字电路与处理器入门"
+description = "Logisim 数字逻辑电路、状态机模型、sCPU 与迷你 RISC-V 处理器设计。"
+order = 1

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" height="212" version="1.1" viewBox="0 0 361 212" width="361">
+   <path d="M150,75 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M70,35 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M170,85 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M200,175 V195 H70" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M90,45 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M30,15 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M110,55 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M130,65 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M50,25 H180" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M220,95 H240" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="92" y="60">29</text>
+   <circle cx="110" cy="55" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="112" y="70">17</text>
+   <circle cx="130" cy="65" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="132" y="80">d1</text>
+   <circle cx="150" cy="75" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="152" y="90">df</text>
+   <circle cx="170" cy="85" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="none" height="18" rx="3" ry="3" stroke="#000000" stroke-linecap="square" stroke-width="2" width="78" x="242" y="87"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="274" y="102">x8</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="322" y="103">instr</text>
+   <circle cx="240" cy="95" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="12" y="20">8b</text>
+   <circle cx="30" cy="15" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="32" y="30">91</text>
+   <circle cx="50" cy="25" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="38" x="32" y="187"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="44" y="202">x4</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="5" y="203">PC</text>
+   <circle cx="70" cy="195" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="52" y="40">a0</text>
+   <circle cx="70" cy="35" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <text fill="#000000" font-family="monospace" font-size="12" x="72" y="50">b2</text>
+   <circle cx="90" cy="45" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="200" cy="165" fill="#C0C0C0" r="3" stroke="none" stroke-width="1"/>
+   <text fill="#808080" font-family="sans-serif" font-size="12" x="183" y="20">0</text>
+   <path d="M180,5 L220,25 V165 L180,185 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="188" y="102">MUX</text>
+   <circle cx="180" cy="15" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="25" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="35" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="45" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="55" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="65" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="75" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="85" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="95" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="105" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="115" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="125" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="135" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="145" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="155" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="180" cy="165" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="200" cy="175" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="220" cy="95" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+</svg>

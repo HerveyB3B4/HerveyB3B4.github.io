@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" height="482" version="1.1" viewBox="0 0 1202 482" width="1202">
+   <path d="M343,256 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,16 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,136 H353 V196 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,376 H353 V436 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,276 H393 V286 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,36 H393 V46 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,256 V276 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,56 V76 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,56 V76 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,316 H383 V346 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,76 H383 V106 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,256 V276 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M1153,116 H1163" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M1153,316 H1163" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M123,16 H103 V256 H133" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M343,96 H373 V136 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,336 H373 V376 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,296 H393 V316 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,56 H393 V76 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M793,116 H803" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M793,316 H803" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,156 V226 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,396 V466 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,136 H563 V146 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,336 H563 V346 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,136 H923 V146 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,336 H923 V346 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,116 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,316 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,116 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,316 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,246 H923 V236 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,46 H923 V36 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,246 H563 V236 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,46 H563 V36 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,156 V176 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M933,356 V376 H913" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,156 V176 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M573,356 V376 H553" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M1153,216 H1163" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M1153,16 H1163" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,116 H363 V166 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M343,356 H363 V406 H403" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M83,16 H103" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="4"/>
+   <path d="M83,456 H103" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M793,216 H803" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M793,16 H803" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,216 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M913,16 H933" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,216 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <path d="M553,16 H573" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="3"/>
+   <circle cx="123" cy="256" fill="#000000" r="6" stroke="none" stroke-width="3"/>
+   <circle cx="103" cy="16" fill="#000000" r="6" stroke="none" stroke-width="3"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="38" x="45" y="8"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="57" y="23">x4</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="5" y="24">Num</text>
+   <circle cx="83" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <rect fill="none" height="18" stroke="#000000" stroke-linecap="square" stroke-width="2" width="18" x="65" y="448"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="67" y="463">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="19" y="464">Mode</text>
+   <circle cx="83" cy="456" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="1174" cy="117" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="1167" y="123">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="1185" y="124">D</text>
+   <circle cx="1163" cy="116" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="1174" cy="217" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="1167" y="223">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="1185" y="224">F</text>
+   <circle cx="1163" cy="216" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="1174" cy="17" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="1167" y="23">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="1185" y="24">B</text>
+   <circle cx="1163" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="1174" cy="317" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="1167" y="323">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="1185" y="324">P</text>
+   <circle cx="1163" cy="316" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="108" y="462">S</text>
+   <path d="M107,443 H122 V470 H107 V466 L103,456 L107,446 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="103" cy="456" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="112">D_DEC</text>
+   <path d="M407,93 H467 V120 H407 V116 L403,106 L407,96 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="106" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="142">E_DEC</text>
+   <path d="M407,123 H466 V150 H407 V146 L403,136 L407,126 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="136" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="172">F_DEC</text>
+   <path d="M407,153 H465 V180 H407 V176 L403,166 L407,156 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="166" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="202">G_DEC</text>
+   <path d="M407,183 H467 V210 H407 V206 L403,196 L407,186 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="196" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="232">P_DEC</text>
+   <path d="M407,213 H466 V240 H407 V236 L403,226 L407,216 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="226" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="262">A_HEX</text>
+   <path d="M407,243 H465 V270 H407 V266 L403,256 L407,246 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="256" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="22">A_DEC</text>
+   <path d="M407,3 H466 V30 H407 V26 L403,16 L407,6 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="292">B_HEX</text>
+   <path d="M407,273 H466 V300 H407 V296 L403,286 L407,276 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="286" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="322">C_HEX</text>
+   <path d="M407,303 H466 V330 H407 V326 L403,316 L407,306 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="316" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="352">D_HEX</text>
+   <path d="M407,333 H466 V360 H407 V356 L403,346 L407,336 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="346" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="382">E_HEX</text>
+   <path d="M407,363 H465 V390 H407 V386 L403,376 L407,366 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="376" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="412">F_HEX</text>
+   <path d="M407,393 H464 V420 H407 V416 L403,406 L407,396 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="406" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="442">G_HEX</text>
+   <path d="M407,423 H466 V450 H407 V446 L403,436 L407,426 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="436" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="472">P_HEX</text>
+   <path d="M407,453 H465 V480 H407 V476 L403,466 L407,456 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="466" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="52">B_DEC</text>
+   <path d="M407,33 H467 V60 H407 V56 L403,46 L407,36 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="46" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="408" y="82">C_DEC</text>
+   <path d="M407,63 H467 V90 H407 V86 L403,76 L407,66 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="403" cy="76" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="492" y="122">C_DEC</text>
+   <path d="M489,103 H550 V106 L554,116 L550,126 V130 H489 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="116" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="493" y="152">C_HEX</text>
+   <path d="M490,133 H550 V136 L554,146 L550,156 V160 H490 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="146" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="537" y="182">S</text>
+   <path d="M534,163 H550 V166 L554,176 L550,186 V190 H534 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="176" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="493" y="222">E_DEC</text>
+   <path d="M490,203 H550 V206 L554,216 L550,226 V230 H490 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="216" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="494" y="252">E_HEX</text>
+   <path d="M491,233 H550 V236 L554,246 L550,256 V260 H491 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="246" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="537" y="282">S</text>
+   <path d="M534,263 H550 V266 L554,276 L550,286 V290 H534 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="276" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="493" y="22">A_DEC</text>
+   <path d="M490,3 H550 V6 L554,16 L550,26 V30 H490 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="492" y="322">G_DEC</text>
+   <path d="M489,303 H550 V306 L554,316 L550,326 V330 H489 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="316" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="493" y="352">G_HEX</text>
+   <path d="M490,333 H550 V336 L554,346 L550,356 V360 H490 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="346" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="537" y="382">S</text>
+   <path d="M534,363 H550 V366 L554,376 L550,386 V390 H534 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="376" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="494" y="52">A_HEX</text>
+   <path d="M491,33 H550 V36 L554,46 L550,56 V60 H491 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="46" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="537" y="82">S</text>
+   <path d="M534,63 H550 V66 L554,76 L550,86 V90 H534 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="553" cy="76" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="814" cy="117" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="807" y="123">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="825" y="124">C</text>
+   <circle cx="803" cy="116" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="814" cy="217" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="807" y="223">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="825" y="224">E</text>
+   <circle cx="803" cy="216" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="814" cy="17" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="807" y="23">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="825" y="24">A</text>
+   <circle cx="803" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <circle cx="814" cy="317" fill="none" r="9" stroke="#000000" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="12" x="807" y="323">x1</text>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="825" y="324">G</text>
+   <circle cx="803" cy="316" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="852" y="122">D_DEC</text>
+   <path d="M849,103 H910 V106 L914,116 L910,126 V130 H849 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="116" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="853" y="152">D_HEX</text>
+   <path d="M850,133 H910 V136 L914,146 L910,156 V160 H850 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="146" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="897" y="182">S</text>
+   <path d="M894,163 H910 V166 L914,176 L910,186 V190 H894 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="176" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="854" y="222">F_DEC</text>
+   <path d="M851,203 H910 V206 L914,216 L910,226 V230 H851 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="216" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="855" y="252">F_HEX</text>
+   <path d="M852,233 H910 V236 L914,246 L910,256 V260 H852 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="246" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="897" y="282">S</text>
+   <path d="M894,263 H910 V266 L914,276 L910,286 V290 H894 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="276" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="852" y="22">B_DEC</text>
+   <path d="M849,3 H910 V6 L914,16 L910,26 V30 H849 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="16" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="853" y="322">P_DEC</text>
+   <path d="M850,303 H910 V306 L914,316 L910,326 V330 H850 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="316" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="854" y="352">P_HEX</text>
+   <path d="M851,333 H910 V336 L914,346 L910,356 V360 H851 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="346" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="897" y="382">S</text>
+   <path d="M894,363 H910 V366 L914,376 L910,386 V390 H894 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="376" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="853" y="52">B_HEX</text>
+   <path d="M850,33 H910 V36 L914,46 L910,56 V60 H850 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="46" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" x="897" y="82">S</text>
+   <path d="M894,63 H910 V66 L914,76 L910,86 V90 H894 Z" fill="none" stroke="#000000" stroke-linecap="square" stroke-width="2"/>
+   <circle cx="913" cy="76" fill="#000000" r="2" stroke="none" stroke-width="2"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="115"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="120">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="135"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="140">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="155"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="160">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="1143" y="115"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="1131" y="120">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="943" y="166"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="943" y="106"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="992" y="180">Mux_1bit_2to1</text>
+   <circle cx="933" cy="116" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="136" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="156" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="1153" cy="116" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="215"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="220">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="235"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="240">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="255"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="260">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="1143" y="215"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="1131" y="220">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="943" y="266"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="943" y="206"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="992" y="280">Mux_1bit_2to1</text>
+   <circle cx="933" cy="216" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="236" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="256" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="1153" cy="216" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="15"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="20">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="35"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="40">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="55"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="60">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="1143" y="15"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="1131" y="20">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="943" y="66"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="943" y="6"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="992" y="80">Mux_1bit_2to1</text>
+   <circle cx="933" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="36" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="56" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="1153" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="315"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="320">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="335"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="340">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="933" y="355"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="948" y="360">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="1143" y="315"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="1131" y="320">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="943" y="366"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="943" y="306"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="992" y="380">Mux_1bit_2to1</text>
+   <circle cx="933" cy="316" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="336" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="933" cy="356" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="1153" cy="316" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="115"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="120">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="135"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="140">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="155"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="160">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="783" y="115"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="771" y="120">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="583" y="166"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="583" y="106"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="632" y="180">Mux_1bit_2to1</text>
+   <circle cx="573" cy="116" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="136" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="156" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="793" cy="116" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="215"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="220">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="235"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="240">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="255"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="260">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="783" y="215"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="771" y="220">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="583" y="266"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="583" y="206"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="632" y="280">Mux_1bit_2to1</text>
+   <circle cx="573" cy="216" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="236" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="256" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="793" cy="216" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="15"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="20">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="35"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="40">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="55"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="60">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="783" y="15"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="771" y="20">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="583" y="66"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="583" y="6"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="632" y="80">Mux_1bit_2to1</text>
+   <circle cx="573" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="36" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="56" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="793" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="315"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="320">D0</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="335"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="340">D1</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="573" y="355"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="588" y="360">S</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="783" y="315"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="771" y="320">Y</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="583" y="366"/>
+   <rect fill="none" height="80" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="583" y="306"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="632" y="380">Mux_1bit_2to1</text>
+   <circle cx="573" cy="316" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="336" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="573" cy="356" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="793" cy="316" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="4" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="123" y="254"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="138" y="260">Num</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="255"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="321" y="260">A</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="275"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="280">B</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="295"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="300">C</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="315"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="320">D</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="335"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="340">E</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="355"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="321" y="360">F</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="375"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="380">G</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="395"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="400">P</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="133" y="406"/>
+   <rect fill="none" height="180" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="133" y="246"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="168" y="420">BIN2HEX_Segment</text>
+   <circle cx="123" cy="256" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="256" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="276" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="296" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="316" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="336" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="356" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="376" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="396" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <rect fill="#000000" height="4" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="123" y="14"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="138" y="20">Num</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="15"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="321" y="20">A</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="35"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="40">B</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="55"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="60">C</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="75"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="80">D</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="95"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="100">E</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="115"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="321" y="120">F</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="135"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="319" y="140">G</text>
+   <rect fill="#000000" height="3" stroke="none" stroke-linecap="square" stroke-width="1" width="10" x="333" y="155"/>
+   <text fill="#404040" font-family="Dialog" font-size="12" x="320" y="160">P</text>
+   <rect fill="#000000" height="20" stroke="none" stroke-linecap="square" stroke-width="1" width="200" x="133" y="166"/>
+   <rect fill="none" height="180" stroke="#000000" stroke-linecap="square" stroke-width="2" width="200" x="133" y="6"/>
+   <text fill="#FFFFFF" font-family="Dialog" font-size="14" font-weight="bold" x="167" y="180">BIN2DEC_Segment</text>
+   <circle cx="123" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="16" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="36" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="56" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="76" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="96" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="116" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="136" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+   <circle cx="343" cy="156" fill="#000000" r="2" stroke="none" stroke-width="1"/>
+</svg>

@@ -1,0 +1,5 @@
+[package]
+name = "ysyx"
+version = "0.1.0"
+entrypoint = "lib.typ"
+description = "Dual-target HTML/PDF helpers for OneStudentOneChip (YSYX) course notes."

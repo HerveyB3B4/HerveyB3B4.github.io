@@ -1,0 +1,4 @@
+title = "一生一芯 (YSYX)"
+description = "从晶体管门电路、sCPU、miniRV 处理器到 Verilog 与 C 语言的系统学习记录。"
+order = 1
+tree_root = true
