@@ -6,33 +6,18 @@
 [site]
 title = "Hervey's Blog"
 author = "Hervey"
-description = "Record My Coding Journey. 算法笔记、题解、CTF WriteUp 与一生一芯学习记录。"
+description = ""
 url = "https://herveyb3b4.github.io"
 lang = "zh-CN"
 # logo = ""                    # 可选自定义头像/Logo 路径或 URL
-# handle = "@HerveyB3B4"       # 可选用户 ID 徽标，显示在站点标题旁
+handle = "@HerveyB3B4"       # 可选用户 ID 徽标，显示在站点标题旁
 
 # ==============================================================================
 # 2. 首页简介与快捷入口
 # ==============================================================================
 [profile]
 headline = "Hervey's Blog"
-bio = "Think twice, Code once. 软件工程专业本科在读，前 OIer/ACMer、CTFer，记录算法笔记、USACO 题解、CTF WriteUp 与一生一芯（YSYX）课程笔记。"
-
-[[profile.links]]
-label = "一生一芯"
-icon = "scholar"
-href = "/courses/ysyx/"
-
-[[profile.links]]
-label = "博客"
-icon = "cv"
-href = "/blog/"
-
-[[profile.links]]
-label = "友链"
-icon = "link"
-href = "/links/"
+bio = "Think twice, Code once."
 
 [[profile.links]]
 label = "GitHub"
@@ -45,24 +30,9 @@ icon = "rss"
 href = "/rss.xml"
 
 [[profile.projects]]
-name = "一生一芯 (YSYX)"
+name = "一生一芯"
 href = "/courses/ysyx/"
 desc = "从晶体管门电路、sCPU、miniRV 处理器到 Verilog 与 C 语言的系统课程笔记。"
-
-[[profile.projects]]
-name = "算法笔记"
-href = "/blog/algorithm/notes/"
-desc = "图论、最短路、连通性、树上问题、四毛子算法与逆序对等专题整理。"
-
-[[profile.projects]]
-name = "USACO 题解"
-href = "/blog/algorithm/solution/"
-desc = "CDQ 分治、差分贪心、Trie、BFS 与树状数组等题解记录。"
-
-[[profile.projects]]
-name = "CTF WriteUp"
-href = "/blog/cybersecurity/"
-desc = "CTF 比赛与课程测试 WriteUp 记录。"
 
 [home]
 recent_limit = 12
@@ -81,8 +51,8 @@ label = "首页"
 href = "/"
 
 [[nav]]
-label = "一生一芯"
-href = "/courses/ysyx/"
+label = "课程笔记"
+href = "/courses/"
 
 [[nav]]
 label = "博客"
