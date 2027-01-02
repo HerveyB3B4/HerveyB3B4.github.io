@@ -4,6 +4,13 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Optional git ref/SHA to check out when invoked by Update"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
@@ -15,6 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+          submodules: true
       - name: Install CJK fonts for SVG diagram frames
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - uses: typst-community/setup-typst@v4
@@ -27,9 +37,9 @@ jobs:
           path: |
             .cianel-cache
             ~/.cache/typst/packages
-          key: cianel-${{ runner.os }}-${{ hashFiles('uv.lock', 'site.toml') }}-${{ github.sha }}
+          key: cianel-${{ runner.os }}-${{ hashFiles('uv.lock', 'site.toml', 'engine/pyproject.toml', 'engine/src/cianel/**') }}-${{ github.sha }}
           restore-keys: |
-            cianel-${{ runner.os }}-${{ hashFiles('uv.lock', 'site.toml') }}-
+            cianel-${{ runner.os }}-${{ hashFiles('uv.lock', 'site.toml', 'engine/pyproject.toml', 'engine/src/cianel/**') }}-
             cianel-${{ runner.os }}-
       - run: uv sync --frozen
       - run: uv run cianel sync-packages

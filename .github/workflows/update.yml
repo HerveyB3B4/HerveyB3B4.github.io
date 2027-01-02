@@ -1,23 +1,38 @@
 name: Update
 
 on:
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: "Sync bundled engine only or also non-ignored template skeleton"
+        description: "Update engine submodule only or also non-ignored template skeleton"
         required: true
         default: "engine"
         type: choice
         options:
           - engine
           - full
+      strategy:
+        description: "Auto-commit & redeploy when build passes, or open a PR"
+        required: true
+        default: "auto-merge"
+        type: choice
+        options:
+          - auto-merge
+          - pr
+      engine_ref:
+        description: "Branch, tag, or full commit SHA in the engine submodule repo"
+        required: false
+        default: "main"
+        type: string
       upstream_repo:
-        description: "Upstream template repository (owner/repo)"
+        description: "Upstream template repository (owner/repo, used when mode=full)"
         required: false
         default: "zhw31/cianel-template"
         type: string
       upstream_ref:
-        description: "Upstream branch, tag, or commit SHA"
+        description: "Upstream branch, tag, or commit SHA (used when mode=full)"
         required: false
         default: "main"
         type: string
@@ -28,39 +43,67 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+      merged: ${{ steps.apply.outputs.merged || 'false' }}
+      head_sha: ${{ steps.apply.outputs.head_sha || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: typst-community/setup-typst@v4
-        with:
-          typst-version: "0.15.1"
-      - uses: astral-sh/setup-uv@v7
-      - name: Sync bundled engine and template skeleton from upstream
+      - name: Check engine submodule for updates
+        id: check
         env:
           MODE: ${{ github.event.inputs.mode || 'engine' }}
+          ENGINE_REF: ${{ github.event.inputs.engine_ref || 'main' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ENGINE_URL="$(git config -f .gitmodules --get submodule.engine.url)"
+          echo "ENGINE_URL=${ENGINE_URL}" >> "$GITHUB_ENV"
+
+          LOCAL_SHA="$(git ls-tree HEAD engine | awk '$2 == "commit" {print $3}')"
+          REMOTE_SHA="$(git ls-remote "${ENGINE_URL}" "refs/heads/${ENGINE_REF}" "refs/tags/${ENGINE_REF}" "refs/tags/${ENGINE_REF}^{}" | tail -n1 | awk '{print $1}')"
+
+          if [ "${MODE}" = "engine" ] && [ -n "${LOCAL_SHA}" ] && [ -n "${REMOTE_SHA}" ] && [ "${LOCAL_SHA}" = "${REMOTE_SHA}" ]; then
+            echo "Engine submodule already up to date (${ENGINE_REF} @ ${LOCAL_SHA})."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Update detected (${LOCAL_SHA:-none} -> ${REMOTE_SHA:-${ENGINE_REF}}, mode=${MODE})."
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: ${{ steps.check.outputs.changed == 'true' }}
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+      - if: ${{ steps.check.outputs.changed == 'true' }}
+        uses: astral-sh/setup-uv@v7
+      - name: Sync engine submodule and optional template skeleton
+        if: ${{ steps.check.outputs.changed == 'true' }}
+        env:
+          MODE: ${{ github.event.inputs.mode || 'engine' }}
+          ENGINE_REF: ${{ github.event.inputs.engine_ref || 'main' }}
           UPSTREAM_REPO: ${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}
           UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'main' }}
         shell: bash
         run: |
           set -euo pipefail
-          git fetch --depth=1 "https://github.com/${UPSTREAM_REPO}.git" "${UPSTREAM_REF}"
-          UPSTREAM_SHA="$(git rev-parse --short FETCH_HEAD)"
-          echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
-          echo "Syncing from ${UPSTREAM_REPO}@${UPSTREAM_REF} (${UPSTREAM_SHA}), mode=${MODE}"
+          echo "Updating engine submodule (${ENGINE_URL} @ ${ENGINE_REF}), mode=${MODE}"
 
-          git cat-file -e FETCH_HEAD:engine/pyproject.toml
-          git rm -rf --ignore-unmatch engine
-          git checkout FETCH_HEAD -- engine
+          git submodule sync -- engine
+          git submodule update --init --depth=1 -- engine
+          git -C engine fetch --depth=1 origin "${ENGINE_REF}"
+          git -C engine checkout --detach FETCH_HEAD
+          ENGINE_SHORT_SHA="$(git -C engine rev-parse --short HEAD)"
+          echo "ENGINE_SHORT_SHA=${ENGINE_SHORT_SHA}" >> "$GITHUB_ENV"
 
-          python3 - <<'PY'
+          if [ "${MODE}" = "full" ]; then
+            git fetch --depth=1 "https://github.com/${UPSTREAM_REPO}.git" "${UPSTREAM_REF}"
+            python3 - <<'PY'
           import fnmatch
-          import os
-          import re
           import subprocess
           from pathlib import Path, PurePosixPath
 
-          mode = os.environ["MODE"]
           root = Path.cwd()
 
           def norm(pat: str) -> str:
@@ -82,61 +125,74 @@ jobs:
                       return True
               return False
 
-          if mode == "full":
-              patterns: list[str] = [".github/workflows/**", "engine/**", ".git/**"]
-              ignore_file = root / ".github" / ".templatesyncignore"
-              if ignore_file.is_file():
-                  for line in ignore_file.read_text(encoding="utf-8").splitlines():
-                      s = line.strip()
-                      if s and not s.startswith("#"):
-                          patterns.append(norm(s))
-              raw_files = subprocess.check_output(
-                  ["git", "ls-tree", "-r", "--name-only", "-z", "FETCH_HEAD"]
-              )
-              for entry in raw_files.split(b"\x00"):
-                  if not entry:
-                      continue
-                  rel = entry.decode("utf-8")
-                  if is_ignored(rel, patterns):
-                      continue
-                  subprocess.check_call(["git", "checkout", "FETCH_HEAD", "--", rel])
-                  print(f"Synced skeleton file: {rel}")
-
-          pyproj = root / "pyproject.toml"
-          if pyproj.is_file():
-              text = pyproj.read_text(encoding="utf-8")
-              new_line = 'cianel = { path = "engine", editable = true }'
-              updated, count = re.subn(
-                  r'(?m)^cianel\s*=\s*\{[^\n]*\bgit\s*=[^\n]*\}\s*$',
-                  new_line,
-                  text,
-              )
-              if count:
-                  pyproj.write_text(updated, encoding="utf-8")
-                  print(f"Migrated pyproject.toml cianel source to local editable ./engine ({count} replacement(s)).")
-              elif re.search(r'(?m)^cianel\s*=\s*\{[^\n]*path\s*=\s*"engine"', text):
-                  print("pyproject.toml already points cianel to local ./engine.")
-              else:
-                  print("NOTE: pyproject.toml cianel source was not modified (no git source matched).")
+          patterns: list[str] = [".github/workflows/**", ".gitmodules", "engine", "engine/**", ".git/**"]
+          ignore_file = root / ".github" / ".templatesyncignore"
+          if ignore_file.is_file():
+              for line in ignore_file.read_text(encoding="utf-8").splitlines():
+                  s = line.strip()
+                  if s and not s.startswith("#"):
+                      patterns.append(norm(s))
+          raw_files = subprocess.check_output(
+              ["git", "ls-tree", "-r", "--name-only", "-z", "FETCH_HEAD"]
+          )
+          for entry in raw_files.split(b"\x00"):
+              if not entry:
+                  continue
+              rel = entry.decode("utf-8")
+              if is_ignored(rel, patterns):
+                  continue
+              subprocess.check_call(["git", "checkout", "FETCH_HEAD", "--", rel])
+              print(f"Synced skeleton file: {rel}")
           PY
+          fi
       - name: Refresh lockfile and verify build
+        if: ${{ steps.check.outputs.changed == 'true' }}
         run: |
           uv lock
           uv sync --frozen
           uv run cianel sync-packages
           uv run cianel build --profile
+      - name: Commit and push directly (auto-merge)
+        id: apply
+        if: ${{ steps.check.outputs.changed == 'true' && (github.event.inputs.strategy || 'auto-merge') == 'auto-merge' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain --ignore-submodules=dirty)" ]; then
+            echo "No file changes after sync."
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: update engine submodule to cianel@${ENGINE_SHORT_SHA}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Open pull request
+        if: ${{ steps.check.outputs.changed == 'true' && (github.event.inputs.strategy || 'auto-merge') == 'pr' }}
         uses: peter-evans/create-pull-request@v7
         with:
-          commit-message: "chore: sync cianel from ${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}@${{ env.UPSTREAM_SHA }}"
-          title: "chore: sync cianel upstream (${{ env.UPSTREAM_SHA }})"
+          commit-message: "chore: update engine submodule to cianel@${{ env.ENGINE_SHORT_SHA }}"
+          title: "chore: update engine submodule (cianel@${{ env.ENGINE_SHORT_SHA }})"
           body: |
-            Automated upstream sync from `${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}@${{ github.event.inputs.upstream_ref || 'main' }}` (`${{ env.UPSTREAM_SHA }}`, mode: `${{ github.event.inputs.mode || 'engine' }}`).
+            Automated engine submodule update to `cianel@${{ env.ENGINE_SHORT_SHA }}` (ref: `${{ github.event.inputs.engine_ref || 'main' }}`, mode: `${{ github.event.inputs.mode || 'engine' }}`).
 
-            - Replaced bundled `./engine` atomically
-            - Migrated `pyproject.toml` `cianel` source to local editable `./engine` when applicable
+            - Updated `./engine` Git submodule pointer
             - Refreshed `uv.lock` and verified `uv sync --frozen && uv run cianel build --profile`
-            - Preserved protected paths listed in `.github/.templatesyncignore` (and `.github/workflows/**`)
-          branch: chore/sync-cianel-upstream
+            - Preserved protected paths listed in `.github/.templatesyncignore` (including `.gitmodules`, `engine`, and `.github/workflows/**`)
+          branch: chore/update-cianel-submodule
           delete-branch: true
           labels: template_update
+
+  deploy:
+    needs: update
+    if: ${{ needs.update.outputs.merged == 'true' }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.update.outputs.head_sha }}

@@ -1,7 +1,0 @@
-name = "qianmo"
-version = "0.1.0"
-author = "zhw31"
-extends = "_base"
-styles = ["tokens.css", "core.css", "qianmo.css"]
-scripts = ["core.js", "qianmo.js"]
-description = "Reading-first HCI & academic theme for Cianel (warm paper, APCA contrast, symmetric 3-track layout, unified accordion, Tufted margin notes, ScholarPhi/alphaXiv reference previews)."

@@ -1,5 +1,7 @@
 # Protected site-specific paths kept untouched during upstream template sync.
-# Note: `engine/**` is intentionally NOT ignored here so upstream sync updates the bundled engine.
+# Note: `engine` is a Git submodule managed by `Update` (not overwritten by `full` skeleton sync).
+.gitmodules
+engine
 content/**
 site.toml
 pyproject.toml

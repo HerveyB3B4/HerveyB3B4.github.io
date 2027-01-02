@@ -1,4 +1,0 @@
-name = "_base"
-version = "0.1.0"
-description = "Internal shared layout, templates, core CSS/JS, and unified accordion base for built-in Cianel themes."
-supports_layouts = ["home", "archive", "tags", "tag_detail", "doc", "slide", "blank", "raw"]
