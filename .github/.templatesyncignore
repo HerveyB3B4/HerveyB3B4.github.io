@@ -1,3 +1,5 @@
+# Protected site-specific paths kept untouched during upstream template sync.
+# Note: `engine/**` is intentionally NOT ignored here so upstream sync updates the bundled engine.
 content/**
 site.toml
 pyproject.toml
@@ -6,3 +8,4 @@ packages/**
 plugins/**
 themes/override/**
 .cianelignore
+.github/workflows/**

@@ -1,0 +1,142 @@
+name: Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Sync bundled engine only or also non-ignored template skeleton"
+        required: true
+        default: "engine"
+        type: choice
+        options:
+          - engine
+          - full
+      upstream_repo:
+        description: "Upstream template repository (owner/repo)"
+        required: false
+        default: "zhw31/cianel-template"
+        type: string
+      upstream_ref:
+        description: "Upstream branch, tag, or commit SHA"
+        required: false
+        default: "main"
+        type: string
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: typst-community/setup-typst@v4
+        with:
+          typst-version: "0.15.1"
+      - uses: astral-sh/setup-uv@v7
+      - name: Sync bundled engine and template skeleton from upstream
+        env:
+          MODE: ${{ github.event.inputs.mode || 'engine' }}
+          UPSTREAM_REPO: ${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}
+          UPSTREAM_REF: ${{ github.event.inputs.upstream_ref || 'main' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 "https://github.com/${UPSTREAM_REPO}.git" "${UPSTREAM_REF}"
+          UPSTREAM_SHA="$(git rev-parse --short FETCH_HEAD)"
+          echo "UPSTREAM_SHA=${UPSTREAM_SHA}" >> "$GITHUB_ENV"
+          echo "Syncing from ${UPSTREAM_REPO}@${UPSTREAM_REF} (${UPSTREAM_SHA}), mode=${MODE}"
+
+          git cat-file -e FETCH_HEAD:engine/pyproject.toml
+          git rm -rf --ignore-unmatch engine
+          git checkout FETCH_HEAD -- engine
+
+          python3 - <<'PY'
+          import fnmatch
+          import os
+          import re
+          import subprocess
+          from pathlib import Path, PurePosixPath
+
+          mode = os.environ["MODE"]
+          root = Path.cwd()
+
+          def norm(pat: str) -> str:
+              p = pat.strip().replace("\\", "/")
+              if p.endswith("/"):
+                  p += "**"
+              if p.startswith("./"):
+                  p = p[2:]
+              return p.lstrip("/")
+
+          def is_ignored(rel: str, patterns: list[str]) -> bool:
+              pure = PurePosixPath(rel)
+              for pat in patterns:
+                  if fnmatch.fnmatch(rel, pat) or pure.match(pat):
+                      return True
+                  if pat.startswith("**/") and fnmatch.fnmatch(rel, pat[3:]):
+                      return True
+                  if pat.endswith("/**") and (rel == pat[:-3] or rel.startswith(pat[:-2])):
+                      return True
+              return False
+
+          if mode == "full":
+              patterns: list[str] = [".github/workflows/**", "engine/**", ".git/**"]
+              ignore_file = root / ".github" / ".templatesyncignore"
+              if ignore_file.is_file():
+                  for line in ignore_file.read_text(encoding="utf-8").splitlines():
+                      s = line.strip()
+                      if s and not s.startswith("#"):
+                          patterns.append(norm(s))
+              raw_files = subprocess.check_output(
+                  ["git", "ls-tree", "-r", "--name-only", "-z", "FETCH_HEAD"]
+              )
+              for entry in raw_files.split(b"\x00"):
+                  if not entry:
+                      continue
+                  rel = entry.decode("utf-8")
+                  if is_ignored(rel, patterns):
+                      continue
+                  subprocess.check_call(["git", "checkout", "FETCH_HEAD", "--", rel])
+                  print(f"Synced skeleton file: {rel}")
+
+          pyproj = root / "pyproject.toml"
+          if pyproj.is_file():
+              text = pyproj.read_text(encoding="utf-8")
+              new_line = 'cianel = { path = "engine", editable = true }'
+              updated, count = re.subn(
+                  r'(?m)^cianel\s*=\s*\{[^\n]*\bgit\s*=[^\n]*\}\s*$',
+                  new_line,
+                  text,
+              )
+              if count:
+                  pyproj.write_text(updated, encoding="utf-8")
+                  print(f"Migrated pyproject.toml cianel source to local editable ./engine ({count} replacement(s)).")
+              elif re.search(r'(?m)^cianel\s*=\s*\{[^\n]*path\s*=\s*"engine"', text):
+                  print("pyproject.toml already points cianel to local ./engine.")
+              else:
+                  print("NOTE: pyproject.toml cianel source was not modified (no git source matched).")
+          PY
+      - name: Refresh lockfile and verify build
+        run: |
+          uv lock
+          uv sync --frozen
+          uv run cianel sync-packages
+          uv run cianel build --profile
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore: sync cianel from ${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}@${{ env.UPSTREAM_SHA }}"
+          title: "chore: sync cianel upstream (${{ env.UPSTREAM_SHA }})"
+          body: |
+            Automated upstream sync from `${{ github.event.inputs.upstream_repo || 'zhw31/cianel-template' }}@${{ github.event.inputs.upstream_ref || 'main' }}` (`${{ env.UPSTREAM_SHA }}`, mode: `${{ github.event.inputs.mode || 'engine' }}`).
+
+            - Replaced bundled `./engine` atomically
+            - Migrated `pyproject.toml` `cianel` source to local editable `./engine` when applicable
+            - Refreshed `uv.lock` and verified `uv sync --frozen && uv run cianel build --profile`
+            - Preserved protected paths listed in `.github/.templatesyncignore` (and `.github/workflows/**`)
+          branch: chore/sync-cianel-upstream
+          delete-branch: true
+          labels: template_update
