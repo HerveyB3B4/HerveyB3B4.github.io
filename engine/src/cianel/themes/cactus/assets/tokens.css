@@ -1,0 +1,46 @@
+/* Cianel `cactus` theme palette (classic warm paper & cinnabar + Maple Mono NF CN)
+ * Override these variables in site.toml [theme.colors.*] or themes/override/override.css.
+ */
+
+:root {
+  --color-global-bg: oklch(97.1% 0.011 82);
+  --color-global-text: oklch(24.5% 0.01 65);
+  --color-muted: oklch(48.5% 0.015 65);
+  --color-link: oklch(46% 0.13 28);
+  --color-accent: oklch(49% 0.165 27);
+  --color-accent-2: oklch(18% 0.012 55);
+  --color-quote: oklch(43% 0.09 42);
+
+  --color-rule: color-mix(in oklch, var(--color-muted) 38%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-global-text) 4.2%, var(--color-global-bg));
+
+  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "JetBrains Mono",
+               "Sarasa Term SC Nerd", ui-monospace, monospace;
+  --font-sans: "LXGW WenKai Screen", "Inter", "Noto Sans CJK SC",
+               "Noto Sans SC", sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif CJK SC", "Noto Serif SC", serif;
+  --font-ui: var(--font-sans);
+  --font-prose: var(--font-sans);
+  --font-math: "STIX Two Math", "Latin Modern Math", serif;
+
+  --prose-font-size: 1rem;
+  --prose-line-height: 1.76;
+  --color-mode-duration: 240ms;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-global-bg: oklch(20.5% 0.008 75);
+  --color-global-text: oklch(88% 0.012 85);
+  --color-muted: oklch(69% 0.014 80);
+  --color-link: oklch(76% 0.11 58);
+  --color-accent: oklch(76% 0.13 70);
+  --color-accent-2: oklch(95% 0.01 85);
+  --color-quote: oklch(82% 0.09 85);
+  --color-rule: color-mix(in oklch, var(--color-muted) 36%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-global-text) 6%, var(--color-global-bg));
+}
+
+body[data-prose="mono"] { --font-prose: var(--font-mono); }
+body[data-prose="sans"] { --font-prose: var(--font-sans); }
+body[data-prose="serif"] { --font-prose: var(--font-serif); }

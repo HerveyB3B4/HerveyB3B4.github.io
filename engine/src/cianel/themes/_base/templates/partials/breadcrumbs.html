@@ -1,0 +1,12 @@
+{% if breadcrumbs %}
+<nav class="tl-breadcrumbs" aria-label="Breadcrumbs">
+  {% for crumb in breadcrumbs %}
+    {% if not loop.first %}<span class="tl-crumb-sep" aria-hidden="true">/</span>{% endif %}
+    {% if crumb.current or loop.last %}
+      <span aria-current="page" title="{{ crumb.title }}">{{ crumb.title }}</span>
+    {% else %}
+      <a class="cactus-link" href="{{ crumb.route | url }}">{{ crumb.title }}</a>
+    {% endif %}
+  {% endfor %}
+</nav>
+{% endif %}

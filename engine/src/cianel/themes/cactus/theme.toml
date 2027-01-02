@@ -1,0 +1,6 @@
+name = "cactus"
+version = "0.1.0"
+extends = "_base"
+styles = ["tokens.css", "core.css", "cactus.css"]
+scripts = ["core.js", "site.js"]
+description = "Classic warm-paper Astro Cactus-inspired theme extending Cianel _base."

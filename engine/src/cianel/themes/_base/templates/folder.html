@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "partials/tree.html" import render_folder_entries %}
+{% block main %}
+{% set has_nav = folder_tree is defined and folder_tree %}
+<div class="tl-doc-layout{% if has_nav %} has-nav{% endif %}">
+  <div class="tl-doc-head">
+    {% include "partials/breadcrumbs.html" %}
+    <div class="tl-masthead">
+      <h1 class="tl-post-title">{{ title }}</h1>
+      {% if folder.description %}
+      <p class="tl-folder-lead">{{ folder.description }}</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if has_nav %}
+  <aside class="tl-rail-left" aria-label="Folder navigation">
+    {% include "partials/nav_accordion.html" %}
+  </aside>
+  {% endif %}
+
+  <div class="tl-folder-index">
+    {{ render_folder_entries(folder, 0) }}
+  </div>
+</div>
+{% endblock %}

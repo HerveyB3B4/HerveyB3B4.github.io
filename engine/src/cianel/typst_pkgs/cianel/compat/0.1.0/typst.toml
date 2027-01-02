@@ -1,0 +1,5 @@
+[package]
+name = "compat"
+version = "0.1.0"
+entrypoint = "lib.typ"
+description = "HTML/PDF compatibility shims for CeTZ, Fletcher, Lilaq, and absolute-layout packages."

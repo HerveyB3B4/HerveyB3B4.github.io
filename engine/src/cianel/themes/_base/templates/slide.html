@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block main %}
+{% set has_tree = page.extra.folder_tree is defined %}
+{% set has_toc = page.toc and page.meta.toc is not sameas false %}
+{% set has_nav = has_tree or has_toc %}
+<div class="tl-doc-layout{% if has_nav %} has-nav{% endif %}">
+  <div class="tl-doc-head">
+    {% set breadcrumbs = page.extra.breadcrumbs %}
+    {% include "partials/breadcrumbs.html" %}
+    <div class="tl-masthead">
+      <h1 class="tl-post-title">{{ title }}</h1>
+      <div class="tl-meta-line">
+        {% if page.meta.date %}<span>{{ page.meta.date }}</span><span>/</span>{% endif %}
+        <span>Slide</span>
+        {% if page.meta.event %}<span>/</span><span>{{ page.meta.event }}</span>{% endif %}
+        {% if page.meta.tags %}
+          <span>/</span>
+          {% for t in page.meta.tags %}{% set th = tag_href(t) %}{% if th %}<a class="cactus-link" href="{{ th }}">#{{ t }}</a>{% else %}<span>#{{ t }}</span>{% endif %}{% endfor %}
+        {% endif %}
+        {% if page.meta.draft %}<span style="color:var(--color-accent);">[DRAFT]</span>{% endif %}
+        {% if page.extra.local_only %}<span class="tl-badge-local">[LOCAL]</span>{% endif %}
+        {% if page.artifacts.pdf %}<span>/</span><a class="tl-pdf-link" href="{{ page.artifacts.pdf | url }}" download title="Download PDF">↓ PDF</a>{% endif %}
+        {% if page.artifacts.deck_html %}<span>/</span><a class="cactus-link" href="{{ page.artifacts.deck_html | url }}" target="_blank" rel="noopener">Open fullscreen ↗</a>{% endif %}
+        {% include "partials/meta_actions.html" %}
+      </div>
+      {% for snippet in slots.get("article_header_end", []) %}{{ snippet | safe }}{% endfor %}
+    </div>
+  </div>
+
+  {% if has_nav %}
+  <aside class="tl-rail-left" aria-label="Slide navigation"{% if has_toc and (page.toc | length) > 12 %} data-toc-auto="true"{% endif %}>
+    {% include "partials/nav_accordion.html" %}
+    {% for snippet in slots.get("sidebar_right_end", []) %}{{ snippet | safe }}{% endfor %}
+  </aside>
+  {% endif %}
+
+  <article class="tl-prose tl-slide-main"{% if not page.extra.get("unlisted") %} data-pagefind-body{% endif %}>
+    {% if page.artifacts.deck_html %}
+      <iframe class="tl-slide-frame" src="{{ page.artifacts.deck_html | url }}" title="{{ title }}" loading="lazy"></iframe>
+    {% elif page.artifacts.slide_svgs %}
+      {% set svgs = page.artifacts.slide_svgs %}
+      {% set prefixed = svgs | map('url') | list %}
+      <div class="tl-deck" data-slide-deck data-slides="{{ prefixed | tojson | forceescape }}" role="group" tabindex="0" aria-label="{{ title }}">
+        <div class="tl-deck-stage">
+          <img class="tl-deck-img" src="{{ prefixed[0] }}" alt="{{ title }} - Slide 1" data-deck-img>
+          <div class="tl-deck-progress" aria-hidden="true"><span data-deck-bar></span></div>
+        </div>
+        <div class="tl-deck-bar">
+          <div class="tl-deck-controls">
+            <button type="button" class="tl-deck-btn" data-deck-prev aria-label="Previous slide">← Prev</button>
+            <span class="tl-deck-counter" data-deck-counter aria-live="polite" aria-atomic="true">1 / {{ svgs | length }}</span>
+            <button type="button" class="tl-deck-btn" data-deck-next aria-label="Next slide">Next →</button>
+          </div>
+          <div class="tl-deck-meta">
+            <span class="tl-deck-hint">← / → / Space · F fullscreen</span>
+            <button type="button" class="tl-deck-btn" data-deck-full aria-label="Toggle fullscreen">Fullscreen</button>
+          </div>
+        </div>
+      </div>
+    {% elif page.artifacts.cover %}
+      <img class="tl-slide-cover" src="{{ page.artifacts.cover | url }}" alt="{{ title }} cover">
+    {% else %}
+      {{ body_html | default(page.body_html) | safe }}
+    {% endif %}
+
+    {% block article_footer %}
+    {% include "partials/article_footer.html" %}
+    {% endblock %}
+  </article>
+</div>
+{% endblock %}

@@ -12,4 +12,4 @@ package = false
 
 [tool.uv.sources]
 # 独立部署依赖（GitHub Actions 构建时使用）。
-cianel = { git = "https://github.com/zhw31/cianel.git", branch = "main" }
+cianel = { path = "engine", editable = true }

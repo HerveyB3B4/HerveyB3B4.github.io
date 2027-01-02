@@ -1,0 +1,25 @@
+<footer class="tl-footer">
+  <div class="tl-footer-inner">
+    <span>
+      © {{ year }} {{ site.author }}
+      {% if license_cfg.enabled %}
+        · {% if license_cfg.url %}<a class="cactus-link" href="{{ license_cfg.url }}" rel="license noopener">{{ license_cfg.name }}</a>{% else %}{{ license_cfg.name }}{% endif %}
+      {% endif %}
+      {% if footer_cfg.get("show_powered_by", true) %}
+        · Built with <a class="cactus-link" href="https://typst.app">Typst</a> &amp; <a class="cactus-link" href="https://github.com/zhw31/cianel">Cianel</a>
+      {% endif %}
+      {% if footer_cfg.extra_text %} · {{ footer_cfg.extra_text }}{% endif %}
+    </span>
+    {% if footer_cfg.get("show_nav", true) or (footer_cfg.get("show_rss", true) and feeds.enabled and feeds.rss) %}
+    <div class="tl-footer-links">
+      {% if footer_cfg.get("show_nav", true) %}
+        {% for item in nav %}<a href="{{ item.href | url }}">{{ item.label }}</a>{% endfor %}
+      {% endif %}
+      {% if footer_cfg.get("show_rss", true) and feeds.enabled and feeds.rss %}
+        <a href="{{ ('/' ~ (feeds.rss_path | default('rss.xml') | trim('/'))) | url }}">RSS</a>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% for snippet in slots.get("footer_end", []) %}{{ snippet | safe }}{% endfor %}
+  </div>
+</footer>
