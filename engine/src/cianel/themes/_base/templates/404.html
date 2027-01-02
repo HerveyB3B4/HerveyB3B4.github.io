@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="tl-stage">
+  <section class="tl-home-hero" style="margin-top:2rem;">
+    <h1 style="font-size:2.2rem;margin-bottom:0.4rem;">404</h1>
+    <p>This page could not be found. It may have been moved, renamed, or unpublished.</p>
+    <p style="font-size:0.86rem;color:var(--color-muted);">
+      <a class="cactus-link" href="{{ '/' | url }}">Home</a>
+      <span> · </span>
+      <a class="cactus-link" href="{{ '/archive/' | url }}">Archive</a>
+      <span> · </span>
+      <a class="cactus-link" href="{{ '/tags/' | url }}">Tags</a>
+    </p>
+  </section>
+</div>
+{% endblock %}

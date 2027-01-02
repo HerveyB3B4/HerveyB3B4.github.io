@@ -1,0 +1,128 @@
+/* qianmo (浅墨) HCI & alphaXiv / ScholarPhi Reading Enhancements
+ * Loaded after _base/assets/core.css. Zero layout duplication.
+ */
+
+/* Top 2px reading progress bar */
+.qm-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 50;
+  background: var(--color-accent);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Gestalt heading spacing rhythm */
+.tl-prose h2, .tl-prose h3, .tl-prose h4 { margin: 2.1rem 0 0.7rem; }
+.tl-prose h2:first-child, .tl-prose h3:first-child { margin-top: 0.4rem; }
+
+/* Whisper-quiet focus toggle button */
+.qm-reader-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0.08rem 0.28rem;
+  font: inherit;
+  color: var(--color-muted);
+  cursor: pointer;
+  border-radius: 3px;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.qm-reader-btn:hover { color: var(--color-global-text); }
+.qm-reader-btn[aria-pressed="true"] {
+  color: var(--color-accent);
+  font-weight: 600;
+  background: color-mix(in oklch, var(--color-accent) 9%, transparent);
+}
+
+/* Focus / Zen reading mode (`Z`): fades peripheral chrome with ZERO horizontal shift */
+html.qm-focus .tl-header { opacity: 0.28; transition: opacity 220ms ease; }
+html.qm-focus .tl-header:hover,
+html.qm-focus .tl-header:focus-within { opacity: 1; }
+html.qm-focus .tl-rail-left {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ScholarPhi / alphaXiv contextual reference preview popover */
+.qm-popover {
+  position: fixed;
+  z-index: 55;
+  max-width: min(26rem, calc(100vw - 2rem));
+  padding: 0.65rem 0.85rem;
+  background: var(--color-global-bg);
+  border: 1px solid var(--color-rule);
+  border-radius: 5px;
+  box-shadow: 0 8px 28px color-mix(in oklch, var(--color-accent-2) 14%, transparent);
+  font-family: var(--font-prose);
+  font-size: 0.8rem;
+  line-height: 1.56;
+  color: var(--color-global-text);
+  pointer-events: none;
+}
+.qm-popover[hidden] { display: none; }
+.qm-popover-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.02em;
+}
+.qm-popover math[display="block"] { margin: 0.35rem 0; font-size: 0.96em; }
+.qm-popover .tl-table-wrap { margin: 0.25rem 0; }
+
+/* Code block hover copy button */
+.qm-pre-wrap { position: relative; margin: 1rem 0; }
+.qm-pre-wrap > pre { margin: 0; }
+.qm-code-copy {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  appearance: none;
+  background: var(--color-global-bg);
+  border: 1px solid var(--color-rule);
+  border-radius: 3px;
+  padding: 0.16rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 150ms ease, color 140ms ease, border-color 140ms ease;
+}
+.qm-pre-wrap:hover .qm-code-copy,
+.qm-code-copy:focus-visible,
+.qm-code-copy.is-copied { opacity: 1; }
+.qm-code-copy:hover,
+.qm-code-copy.is-copied { color: var(--color-accent); border-color: var(--color-accent); }
+
+/* Clickable heading `#` anchor copy */
+.qm-heading-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0.95rem;
+  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tl-prose :is(h2, h3, h4).has-anchor::before { content: none; }
+.qm-heading-anchor:hover,
+.qm-heading-anchor.is-copied { color: var(--color-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qm-progress, .qm-reader-btn, .qm-code-copy, html.qm-focus .tl-header { transition: none; }
+}
+
+@media print {
+  .qm-progress, .qm-reader-btn, .qm-popover, .qm-code-copy, .qm-heading-anchor { display: none !important; }
+}

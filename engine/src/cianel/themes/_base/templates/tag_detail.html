@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "partials/row_tags.html" import render_row_tags with context %}
+{% block main %}
+<div class="tl-stage">
+  <div class="tl-masthead">
+    <h1 class="tl-post-title">{{ tag }}</h1>
+    <div class="tl-meta-line">
+      <a class="cactus-link" href="{{ '/tags/' | url }}">← All tags</a>
+      <span>/</span>
+      <span>{{ items | length }} entries</span>
+    </div>
+  </div>
+
+  <ul class="tl-list">
+    {% for item in items %}
+    <li class="tl-row">
+      <span class="tl-row-date">{{ item.date or "—" }}</span>
+      <div>
+        <a class="cactus-link" href="{{ item.route | url }}">{{ item.title }}</a>
+        {{ render_row_tags(item.tags) }}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

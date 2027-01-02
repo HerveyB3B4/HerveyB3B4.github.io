@@ -1,0 +1,94 @@
+{% macro render_toc_nodes(nodes, auto_collapse=false, is_root=true) %}
+{% if nodes %}
+<ul class="tl-acc-toc{% if is_root %} is-toc-root{% endif %}">
+  {% for node in nodes %}
+  {% if node.children %}
+  <li class="tl-acc-item has-children">
+    <details class="tl-acc-group is-heading"{% if not auto_collapse %} open{% endif %} data-toc-group>
+      <summary class="tl-acc-summary">
+        <span class="tl-acc-caret" aria-hidden="true"></span>
+        <a class="tl-acc-link" href="#{{ node.id }}" title="{{ node.text }}">{{ node.text }}</a>
+      </summary>
+      {{ render_toc_nodes(node.children, auto_collapse, false) }}
+    </details>
+  </li>
+  {% else %}
+  <li class="tl-acc-item is-leaf">
+    <a class="tl-acc-link" href="#{{ node.id }}" title="{{ node.text }}">{{ node.text }}</a>
+  </li>
+  {% endif %}
+  {% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro render_tree_branch(node, toc_nodes, auto_collapse, has_active_toc, is_root=false) %}
+{% if not is_root and not node.pages and not node.subfolders %}
+  <a class="tl-acc-link" href="{{ node.route | url }}" title="{{ node.title }}"{% if node.active %} aria-current="page"{% endif %}>{{ node.title }}</a>
+{% else %}
+<details class="tl-acc-group is-folder{% if is_root %} is-root{% endif %}"{% if is_root or node.contains_active or (not node.collapsed and not has_active_toc) %} open{% endif %}>
+  <summary class="tl-acc-summary">
+    <span class="tl-acc-caret" aria-hidden="true"></span>
+    {% if node.has_index or node.generate_index %}
+      <a class="tl-acc-link" href="{{ node.route | url }}" title="{{ node.title }}"{% if node.active %} aria-current="page"{% endif %}>{{ node.title }}</a>
+    {% else %}
+      <span class="tl-acc-label" title="{{ node.title }}">{{ node.title }}</span>
+    {% endif %}
+  </summary>
+  <ul class="tl-acc-list">
+    {% if node.active and toc_nodes %}
+    <li class="tl-acc-toc-slot">{{ render_toc_nodes(toc_nodes, auto_collapse, true) }}</li>
+    {% endif %}
+    {% for item in node.pages %}
+    {% if item.active and toc_nodes %}
+    <li class="tl-acc-item is-active-doc has-children">
+      <details class="tl-acc-group is-doc" open>
+        <summary class="tl-acc-summary">
+          <span class="tl-acc-caret" aria-hidden="true"></span>
+          <a class="tl-acc-link" href="{{ item.route | url }}" title="{{ item.title }}" aria-current="page">
+            {% if item.order is not none %}<span class="tl-tree-order">{{ "%02d"|format(item.order) }}</span>{% endif %}{{ item.title }}
+            {% if item.type not in ("doc", "page") %}<span class="tl-tree-type">[{{ item.type }}]</span>{% endif %}
+          </a>
+        </summary>
+        {{ render_toc_nodes(toc_nodes, auto_collapse, true) }}
+      </details>
+    </li>
+    {% else %}
+    <li class="tl-acc-item is-leaf">
+      <a class="tl-acc-link" href="{{ item.route | url }}" title="{{ item.title }}"{% if item.active %} aria-current="page"{% endif %}>
+        {% if item.order is not none %}<span class="tl-tree-order">{{ "%02d"|format(item.order) }}</span>{% endif %}{{ item.title }}
+        {% if item.type not in ("doc", "page") %}<span class="tl-tree-type">[{{ item.type }}]</span>{% endif %}
+      </a>
+    </li>
+    {% endif %}
+    {% endfor %}
+    {% for sub in node.subfolders %}
+    <li class="tl-acc-subitem">{{ render_tree_branch(sub, toc_nodes, auto_collapse, has_active_toc, false) }}</li>
+    {% endfor %}
+  </ul>
+</details>
+{% endif %}
+{% endmacro %}
+
+{% set _tree = page.extra.folder_tree if (page is defined and page.extra.folder_tree is defined) else (folder_tree if (folder_tree is defined and folder_tree) else none) %}
+{% set _has_tree = _tree is not none %}
+{% set _has_toc = page is defined and page.toc and page.meta.toc is not sameas false %}
+{% if _has_tree or _has_toc %}
+  {% set _toc_nodes = (page.toc | toc_tree) if _has_toc else [] %}
+  {% set _auto_collapse = _has_toc and (page.toc | length) > 12 %}
+  <details class="tl-drawer tl-nav-drawer{% if _has_tree %} has-tree{% else %} is-toc-only{% endif %}" aria-label="{% if _has_tree and _has_toc %}Navigation and outline{% elif _has_tree %}Collection navigation{% else %}Table of contents{% endif %}">
+    <summary class="tl-nav-drawer-summary">
+      {%- if _has_tree and _has_toc -%}{{ _tree.title }} · Outline
+      {%- elif _has_tree -%}{{ _tree.title }}
+      {%- else -%}On this page
+      {%- endif -%}
+    </summary>
+    <div class="tl-acc-root">
+      {% if _has_tree %}
+        {{ render_tree_branch(_tree, _toc_nodes, _auto_collapse, _has_toc, true) }}
+      {% else %}
+        {{ render_toc_nodes(_toc_nodes, _auto_collapse, true) }}
+      {% endif %}
+    </div>
+  </details>
+{% endif %}

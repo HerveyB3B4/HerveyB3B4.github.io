@@ -1,0 +1,32 @@
+<header class="tl-header" id="tl-header">
+  <div class="tl-brand-stack">
+    <a class="tl-logo-link" href="{{ '/' | url }}" aria-label="{{ site.title }}">
+      {% include "partials/logo.html" %}
+    </a>
+    <div class="tl-brand-text">
+      <div class="tl-title-row">
+        <a class="tl-site-title" href="{{ '/' | url }}">{{ site.title }}</a>
+        {% if site.handle %}<span class="tl-site-handle">{{ site.handle }}</span>{% endif %}
+      </div>
+      <nav id="tl-nav" class="tl-nav" aria-label="Main navigation">
+        {% for item in nav %}
+        <a href="{{ item.href | url }}"{% if active_route == item.href or (item.href != "/" and active_route and active_route.startswith(item.href)) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </div>
+  <div class="tl-header-icons">
+    {% if search_enabled %}
+    <button type="button" class="tl-icon-btn" id="tl-search-open" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    {% endif %}
+    <button type="button" class="tl-icon-btn" id="tl-theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button type="button" class="tl-icon-btn tl-mobile-toggle" id="tl-menu-toggle" aria-controls="tl-nav" aria-expanded="false" aria-label="Open menu">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    {% for snippet in slots.get("navbar_end", []) %}{{ snippet | safe }}{% endfor %}
+  </div>
+</header>

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "partials/row_tags.html" import render_row_tags with context %}
+{% block main %}
+<div class="tl-stage">
+  <div class="tl-masthead">
+    <h1 class="tl-post-title">Archive</h1>
+    <div class="tl-meta-line"><span>{{ total_count }} entries, newest first.</span></div>
+  </div>
+
+  <div class="tl-filter-bar">
+    <input type="text" class="tl-filter-input" id="tl-archive-filter" placeholder="Filter by title or #tag...">
+    <a class="cactus-link" href="{{ '/tags/' | url }}" style="font-size:0.78rem;color:var(--color-muted);">Browse by tags →</a>
+  </div>
+
+  {% for grp in year_groups %}
+  <section data-archive-group>
+    <h2 class="tl-year-heading">{{ grp.year }}</h2>
+    <ul class="tl-list">
+      {% for item in grp["items"] %}
+      <li class="tl-row" data-archive-item data-hay="{{ item.title }} {% for t in item.tags %}#{{ t }} {% endfor %}{{ item.type }}">
+        <span class="tl-row-date">{{ item.md }}</span>
+        <div>
+          <a class="cactus-link" href="{{ item.route | url }}">{{ item.title }}</a>
+          {{ render_row_tags(item.tags) }}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

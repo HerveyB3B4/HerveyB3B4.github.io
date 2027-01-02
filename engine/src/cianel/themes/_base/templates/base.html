@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default('en') }}" data-theme="light" data-base="{{ base_path | default('') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% block head_meta %}
+  {% set page_title %}{% if title and title != site.title %}{{ title }} · {{ site.title }}{% else %}{{ site.title }}{% endif %}{% endset %}
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ description | default(site.description) }}">
+  {% if page_url %}<link rel="canonical" href="{{ page_url }}">{% endif %}
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ description | default(site.description) }}">
+  <meta property="og:type" content="{% if page is defined %}article{% else %}website{% endif %}">
+  {% if page_url %}<meta property="og:url" content="{{ page_url }}">{% endif %}
+  <meta name="twitter:card" content="summary">
+  {% if site.favicon %}<link rel="icon" href="{{ site.favicon | url }}">{% else %}<link rel="icon" type="image/svg+xml" href="{{ '/assets/favicon.svg' | url }}">{% endif %}
+  {% if feeds is defined and feeds.enabled %}
+    {% if feeds.rss %}<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ ('/' ~ (feeds.rss_path | default('rss.xml') | trim('/'))) | url }}">{% endif %}
+    {% if feeds.atom %}<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ ('/' ~ (feeds.atom_path | default('atom.xml') | trim('/'))) | url }}">{% endif %}
+  {% endif %}
+  {% endblock %}
+  <script>
+    (() => {
+      document.documentElement.classList.add("has-js");
+      const mode = "{{ theme.color_mode | default('auto') }}";
+      let t = mode === "dark" ? "dark" : "light";
+      try {
+        const saved = localStorage.getItem("cianel-theme");
+        if (saved === "light" || saved === "dark") t = saved;
+        else if (mode === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+      } catch {}
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  {% block head_styles %}
+  {% for css_url in fonts.webfont_css | default([]) %}
+  <link rel="stylesheet" href="{{ css_url }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ css_url }}"></noscript>
+  {% endfor %}
+  {% for css in theme_styles | default([]) %}
+  <link rel="stylesheet" href="{{ ('/assets/' ~ css) | url }}">
+  {% endfor %}
+  {% if config_theme_css %}<style id="cianel-config-theme">{{ config_theme_css | safe }}</style>{% endif %}
+  {% if has_override_css %}
+  <link rel="stylesheet" href="{{ '/assets/override.css' | url }}">
+  {% endif %}
+  {% if page is defined %}
+    {% for s in page.extra_styles %}<style>{{ s | safe }}</style>{% endfor %}
+    {% for c in page.meta.custom_css | default([]) %}<link rel="stylesheet" href="{{ c | url }}">{% endfor %}
+  {% endif %}
+  {% endblock %}
+  {% block head_end %}
+  {% for snippet in slots.get("head_end", []) %}{{ snippet | safe }}{% endfor %}
+  {% endblock %}
+</head>
+<body data-prose="{{ prose_font | default('sans') }}">
+  {% include "partials/theme_chrome_top.html" %}
+  <a class="tl-skip-link" href="#main">Skip to content</a>
+  {% for snippet in slots.get("body_start", []) %}{{ snippet | safe }}{% endfor %}
+  {% block header %}{% include "partials/header.html" %}{% endblock %}
+  <main id="main" tabindex="-1">
+    {% block main %}{% endblock %}
+  </main>
+  {% block footer %}{% include "partials/footer.html" %}{% endblock %}
+  {% if search_enabled %}{% include "partials/search_modal.html" %}{% endif %}
+  {% include "partials/theme_chrome_bottom.html" %}
+  <button type="button" class="tl-back-to-top" id="tl-back-to-top" aria-label="Back to top" title="Back to top" hidden>↑</button>
+  {% for js in theme_scripts | default([]) %}
+  <script src="{{ ('/assets/' ~ js) | url }}" defer></script>
+  {% endfor %}
+  {% if page is defined %}
+    {% for j in page.meta.custom_js | default([]) %}<script src="{{ j | url }}" defer></script>{% endfor %}
+  {% endif %}
+  {% block body_end %}
+  {% for snippet in slots.get("body_end", []) %}{{ snippet | safe }}{% endfor %}
+  {% endblock %}
+</body>
+</html>

@@ -1,0 +1,3 @@
+{% macro render_row_tags(tags) %}
+{% if tags %}<span class="tl-row-tags">{% for t in tags %}{% set th = tag_href(t) %}{% if th %}<a class="tl-row-tag" href="{{ th }}">#{{ t }}</a>{% else %}<span class="tl-row-tag-plain">#{{ t }}</span>{% endif %}{% if not loop.last %} {% endif %}{% endfor %}</span>{% endif %}
+{% endmacro %}

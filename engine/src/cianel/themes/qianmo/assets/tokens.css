@@ -1,0 +1,54 @@
+/* qianmo (浅墨) public CSS theme interface
+ * APCA-calibrated warm xuan-paper light & anti-halation charcoal dark palette.
+ * Override these variables in site.toml [theme.colors.*] or themes/override/override.css.
+ * Geometry (--stage-w, --rail-w, --rail-gap) is fluidly managed by _base/assets/core.css
+ * and remains overridable via site.toml [theme.layout].
+ */
+
+:root {
+  /* 7 semantic OKLCH colors (Light — Warm Xuan Paper & Cinnabar) */
+  --color-global-bg: oklch(97.3% 0.009 84);
+  --color-global-text: oklch(22.5% 0.012 60);
+  --color-muted: oklch(44.5% 0.014 64);
+  --color-link: oklch(44% 0.135 27);
+  --color-accent: oklch(47.5% 0.165 26);
+  --color-accent-2: oklch(17% 0.012 55);
+  --color-quote: oklch(41% 0.085 42);
+
+  /* Derived subtle neutral rules and surfaces */
+  --color-rule: color-mix(in oklch, var(--color-muted) 36%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-global-text) 4%, var(--color-global-bg));
+
+  /* Typography tokens (strictly open-source SIL OFL-1.1 / GUST fonts) */
+  --font-mono: "Maple Mono NF CN", "Maple Mono NF", "JetBrains Mono",
+               "Sarasa Term SC Nerd", ui-monospace, monospace;
+  --font-sans: "LXGW WenKai Screen", "Inter", "Noto Sans CJK SC",
+               "Noto Sans SC", sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif CJK SC", "Noto Serif SC", serif;
+  --font-ui: var(--font-sans);
+  --font-prose: var(--font-sans);
+  --font-math: "STIX Two Math", "Latin Modern Math", serif;
+
+  /* Reading rhythm (fluid measure & rails inherited from _base/core.css) */
+  --prose-font-size: 1rem;
+  --prose-line-height: 1.8;
+  --color-mode-duration: 240ms;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  /* Anti-halation dark palette (avoids pure #000/#fff glare) */
+  --color-global-bg: oklch(19.2% 0.007 72);
+  --color-global-text: oklch(89% 0.011 85);
+  --color-muted: oklch(71% 0.013 80);
+  --color-link: oklch(77% 0.115 58);
+  --color-accent: oklch(77% 0.135 70);
+  --color-accent-2: oklch(95.5% 0.009 85);
+  --color-quote: oklch(83% 0.085 85);
+  --color-rule: color-mix(in oklch, var(--color-muted) 34%, transparent);
+  --color-surface: color-mix(in oklch, var(--color-global-text) 5.8%, var(--color-global-bg));
+}
+
+body[data-prose="mono"] { --font-prose: var(--font-mono); }
+body[data-prose="sans"] { --font-prose: var(--font-sans); }
+body[data-prose="serif"] { --font-prose: var(--font-serif); }

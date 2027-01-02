@@ -1,0 +1,18 @@
+{% if page_license %}
+<aside class="tl-license" aria-label="License">
+  <div class="tl-license-row">
+    <span><strong>Author</strong>: {{ page_license.author }}</span>
+    {% if page_license.date %}<span><strong>Published</strong>: {{ page_license.date }}</span>{% endif %}
+    {% if page_license.updated %}<span><strong>Updated</strong>: {{ page_license.updated }}</span>{% endif %}
+  </div>
+  {% if page_license.show_permalink %}
+  <div>
+    <strong>Permalink</strong>: 
+    <button type="button" class="tl-copy-inline" aria-live="polite" data-copy-text="{{ page_license.permalink }}" title="Copy link">{{ page_license.permalink }}</button>
+  </div>
+  {% endif %}
+  <div>
+    <strong>License</strong>: {{ page_license.notice_before }}{% if page_license.url %}<a class="tl-license-link" href="{{ page_license.url }}" rel="license noopener">{{ page_license.name }}</a>{% else %}<strong>{{ page_license.name }}</strong>{% endif %}{{ page_license.notice_after }}
+  </div>
+</aside>
+{% endif %}
